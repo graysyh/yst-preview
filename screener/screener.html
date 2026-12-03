@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta name="robots" content="noindex"/>
-<script src="../preview.js"></script>
 <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Screening Items — York-Simcoe Sex Trafficking Screener (YST)</title>
@@ -777,35 +776,17 @@
     }
 
     function validateAndScore() {
-      let allFilled = true;
-      let firstMissing = null;
-
-      orderedQuestions.forEach(q => {
-        const field = document.getElementById(`field_${q.id}`);
-        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
-
-        if (!checked) {
-          field.classList.add('missing');
-          field.classList.remove('answered');
-          allFilled = false;
-          if (!firstMissing) firstMissing = field;
-        } else {
-          field.classList.remove('missing');
-          field.classList.add('answered');
-        }
-      });
-
-      if (!allFilled) {
-        showToast('Please answer all questions before continuing.');
-        focusField(firstMissing);
-        return false;
-      }
-
+      // Preview: every question may be left blank; blanks are not scored.
       let f1Score = 0;
       let f2Score = 0;
 
       orderedQuestions.forEach(q => {
         const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        if (!selected) {
+          localStorage.removeItem(q.id);
+          localStorage.removeItem(`${q.id}_ni`);
+          return;
+        }
         const raw = parseInt(selected.value, 10);
         const val = q.reverse ? reverseScorePreservingNI(raw) : raw;
 

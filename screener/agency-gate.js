@@ -48,7 +48,6 @@
     '.ag-other button{min-height:48px;padding:0 16px;border:0;border-radius:14px;color:#fff;font:700 15px "IBM Plex Sans",system-ui,sans-serif;',
     '  background:linear-gradient(135deg,var(--york-red,#E31837),var(--york-red-dark,#A70F1D));cursor:pointer}',
     '.ag-note{margin:14px 2px 0;font-size:12.5px;line-height:1.45;color:var(--muted-2,#8E8581)}',
-    '.ag-skip{display:block;margin:10px auto 0;padding:6px 10px;border:0;background:none;color:var(--muted,#68605D);font:600 13px "IBM Plex Sans",system-ui,sans-serif;text-decoration:underline;cursor:pointer}',
     '@media print{.ag-back{display:none}}'
   ].join('\n');
   document.head.appendChild(css);
@@ -65,8 +64,7 @@
     back.className = 'ag-back';
     back.innerHTML =
       '<div class="ag-card" role="dialog" aria-modal="true" aria-labelledby="ag-title">' +
-      '<h2 id="ag-title">Which agency are you with?</h2>' +
-      '<p class="ag-sub">One tap, then your results open.</p>' +
+      '<h2 id="ag-title">Where are you from?</h2>' +
       '<div class="ag-list">' +
       AGENCIES.map(function (a) {
         return '<button type="button" class="ag-opt' + (a === last ? ' last' : '') + '" data-agency="' + esc(a) + '">' +
@@ -77,9 +75,7 @@
       '<button type="submit">Continue</button></form>' +
       '</div>' +
       '<p class="ag-note">We record only your agency and the date, to see who uses the YST. ' +
-      'Your screening answers never leave this device.' +
-      (ENDPOINT ? '' : '<br><strong>Mockup:</strong> nothing is sent anywhere yet.') + '</p>' +
-      '<button type="button" class="ag-skip" data-skip>Skip (preview only)</button>' +
+      'Your screening answers never leave this device.</p>' +
       '</div>';
 
     function done(agency) {
@@ -90,10 +86,6 @@
 
     back.querySelectorAll('[data-agency]').forEach(function (b) {
       b.addEventListener('click', function () { done(b.getAttribute('data-agency')); });
-    });
-    back.querySelector('[data-skip]').addEventListener('click', function () {
-      back.remove();
-      if (main) main.removeAttribute('inert');
     });
     var form = back.querySelector('.ag-other');
     back.querySelector('[data-other]').addEventListener('click', function () {
